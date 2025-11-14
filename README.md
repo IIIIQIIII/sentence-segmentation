@@ -33,6 +33,21 @@ sentence-segmentation/
 
 ## Installation
 
+For detailed installation instructions, see [INSTALL.md](INSTALL.md).
+
+### Quick Start Installation
+
+#### Method 1: Editable Installation (Development)
+
+```bash
+cd sentence-segmentation
+uv venv
+source activate.sh
+uv pip install -e .
+```
+
+#### Method 2: From Source
+
 ### Prerequisites
 
 - Python 3.8 or higher
