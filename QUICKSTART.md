@@ -126,7 +126,6 @@ for framework in frameworks:
 2. **Use spaCy for production** - Good balance of speed and accuracy
 3. **Use NLTK for simplicity** - Lightweight and reliable
 4. **Use Stanza for research** - Highest accuracy, but slower
-5. **Avoid BlingFire on ARM Macs** - Known compatibility issues
 
 ## Next Steps
 

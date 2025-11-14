@@ -10,7 +10,6 @@ This project provides examples and unified interfaces for the following NLP fram
 - **spaCy** - Industrial-strength NLP
 - **PySBD** - Python Sentence Boundary Disambiguation
 - **Stanza** - Stanford NLP Group's Python library
-- **BlingFire** - Microsoft's fast text analysis library
 
 ## Project Structure
 
@@ -24,8 +23,7 @@ sentence-segmentation/
 │   ├── nltk_example.py           # NLTK usage example
 │   ├── spacy_example.py          # spaCy usage example
 │   ├── pysbd_example.py          # PySBD usage example
-│   ├── stanza_example.py         # Stanza usage example
-│   └── blingfire_example.py      # BlingFire usage example
+│   └── stanza_example.py         # Stanza usage example
 ├── tests/
 │   └── test_segmenter.py         # Unit tests
 ├── requirements.txt              # Dependencies
@@ -106,7 +104,6 @@ python examples/nltk_example.py
 python examples/spacy_example.py
 python examples/pysbd_example.py
 python examples/stanza_example.py
-python examples/blingfire_example.py
 ```
 
 ## Framework Comparison
@@ -117,7 +114,6 @@ python examples/blingfire_example.py
 | spaCy       | Fast  | Excellent| Many             | Medium     |
 | PySBD       | Fast  | Good     | Many             | Small      |
 | Stanza      | Slow  | Excellent| Many             | Large      |
-| BlingFire   | Fastest | Good   | Limited          | Small      |
 
 ## Development
 
@@ -165,7 +161,6 @@ MIT License
 - [spaCy Documentation](https://spacy.io/)
 - [PySBD Documentation](https://github.com/nipunsadvilkar/pySBD)
 - [Stanza Documentation](https://stanfordnlp.github.io/stanza/)
-- [BlingFire Documentation](https://github.com/microsoft/BlingFire)
 
 ## Troubleshooting
 
@@ -180,9 +175,3 @@ MIT License
 
 **Issue: Permission denied on activate.sh**
 - Make the script executable: `chmod +x activate.sh`
-
-**Issue: BlingFire incompatible architecture on ARM Macs (Apple Silicon)**
-- BlingFire may have architecture compatibility issues on ARM-based Macs (M1/M2/M3)
-- This is a known issue with the pre-built binaries
-- Workaround: Use other frameworks (NLTK, spaCy, PySBD, or Stanza) which work perfectly on ARM Macs
-- All other frameworks in this toolkit are fully compatible with Apple Silicon

@@ -23,7 +23,6 @@ dependencies = {
     'spacy': 'spaCy',
     'pysbd': 'PySBD',
     'stanza': 'Stanza',
-    'blingfire': 'BlingFire',
     'dotenv': 'python-dotenv'
 }
 
@@ -38,14 +37,6 @@ for module, name in dependencies.items():
     except ImportError:
         print(f"  ✗ {name} - Not installed")
         missing.append(name)
-    except OSError as e:
-        if 'blingfire' in str(e).lower() or 'incompatible architecture' in str(e).lower():
-            print(f"  ⚠ {name} - Installed but incompatible architecture (x86_64 vs arm64)")
-            print(f"    This is a known issue on ARM Macs. Other frameworks will work fine.")
-            installed.append(name + " (incompatible)")
-        else:
-            print(f"  ✗ {name} - Error: {e}")
-            missing.append(name)
 
 # Check our package
 print("\nChecking sentence_segmentation package...")

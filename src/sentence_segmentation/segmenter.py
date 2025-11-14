@@ -15,7 +15,6 @@ class SentenceSegmenter:
     - spacy: Industrial-strength NLP
     - pysbd: Python Sentence Boundary Disambiguation
     - stanza: Stanford NLP
-    - blingfire: Microsoft's fast text analysis
 
     Example:
         >>> segmenter = SentenceSegmenter(framework='spacy')
@@ -24,14 +23,14 @@ class SentenceSegmenter:
         ['Hello world.', 'How are you?']
     """
 
-    SUPPORTED_FRAMEWORKS = ['nltk', 'spacy', 'pysbd', 'stanza', 'blingfire']
+    SUPPORTED_FRAMEWORKS = ['nltk', 'spacy', 'pysbd', 'stanza']
 
     def __init__(self, framework: str = 'spacy', language: str = 'en'):
         """
         Initialize the sentence segmenter.
 
         Args:
-            framework: The NLP framework to use ('nltk', 'spacy', 'pysbd', 'stanza', 'blingfire')
+            framework: The NLP framework to use ('nltk', 'spacy', 'pysbd', 'stanza')
             language: Language code (default: 'en' for English)
 
         Raises:
@@ -59,8 +58,6 @@ class SentenceSegmenter:
             self._initialize_pysbd()
         elif self.framework == 'stanza':
             self._initialize_stanza()
-        elif self.framework == 'blingfire':
-            self._initialize_blingfire()
 
     def _initialize_nltk(self):
         """Initialize NLTK."""
@@ -127,16 +124,6 @@ class SentenceSegmenter:
                 "Stanza is not installed. Install it with: pip install stanza"
             )
 
-    def _initialize_blingfire(self):
-        """Initialize BlingFire."""
-        try:
-            import blingfire
-            self._model = blingfire
-        except ImportError:
-            raise ImportError(
-                "BlingFire is not installed. Install it with: pip install blingfire"
-            )
-
     def segment(self, text: str) -> List[str]:
         """
         Segment text into sentences.
@@ -163,8 +150,6 @@ class SentenceSegmenter:
             return self._segment_pysbd(text)
         elif self.framework == 'stanza':
             return self._segment_stanza(text)
-        elif self.framework == 'blingfire':
-            return self._segment_blingfire(text)
 
     def _segment_nltk(self, text: str) -> List[str]:
         """Segment using NLTK."""
@@ -186,11 +171,6 @@ class SentenceSegmenter:
         for sentence in doc.sentences:
             sentences.append(sentence.text)
         return sentences
-
-    def _segment_blingfire(self, text: str) -> List[str]:
-        """Segment using BlingFire."""
-        result = self._model.text_to_sentences(text)
-        return result.split('\n') if result else []
 
     def benchmark(self, text: str, iterations: int = 100) -> dict:
         """
