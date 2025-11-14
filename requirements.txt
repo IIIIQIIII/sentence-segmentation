@@ -1,0 +1,15 @@
+# Core NLP Libraries for Sentence Segmentation
+nltk>=3.8
+spacy>=3.7
+pysbd>=0.3.4
+stanza>=1.8
+blingfire>=0.1.8
+
+# Utility
+python-dotenv>=1.0.0
+
+# Development Dependencies (optional)
+pytest>=7.4.0
+black>=23.0.0
+flake8>=6.0.0
+mypy>=1.0.0
